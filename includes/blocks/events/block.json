@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "portava/events",
+	"title": "Portava events",
+	"category": "portava",
+	"icon": "calendar-alt",
+	"description": "Upcoming events from your Portava portal, server-rendered.",
+	"keywords": [ "portava", "events", "calendar" ],
+	"textdomain": "portava",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"limit": { "type": "number", "default": 6 },
+		"layout": { "type": "string", "default": "grid" },
+		"columns": { "type": "number", "default": 3 },
+		"category": { "type": "string", "default": "" },
+		"tabs": { "type": "boolean", "default": false },
+		"show_image": { "type": "boolean", "default": true },
+		"show_date": { "type": "boolean", "default": true },
+		"show_venue": { "type": "boolean", "default": true },
+		"show_summary": { "type": "boolean", "default": true },
+		"empty_message": { "type": "string", "default": "" },
+		"accent": { "type": "string", "default": "" }
+	},
+	"editorScript": "portava-blocks",
+	"editorStyle": "portava"
+}

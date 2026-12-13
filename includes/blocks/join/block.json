@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "portava/join",
+	"title": "Portava join form",
+	"category": "portava",
+	"icon": "groups",
+	"description": "Your Portava join form: new members choose a membership and pay, without leaving your site.",
+	"keywords": [ "portava", "join", "membership", "sign up" ],
+	"textdomain": "portava",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"membership": { "type": "string", "default": "" },
+		"billing": { "type": "string", "default": "" }
+	},
+	"editorScript": "portava-blocks",
+	"editorStyle": "portava"
+}

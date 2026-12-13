@@ -1,0 +1,414 @@
+/*
+ * Portava embeds.
+ *
+ * Everything is scoped under .portava-* and typography is inherited, so the
+ * cards sit naturally in any theme. Per-instance styling arrives through the
+ * custom properties below (inline style attr, or Elementor's controls).
+ */
+
+.portava-events,
+.portava-news,
+.portava-directory,
+.portava-empty,
+.portava-admin-note {
+	box-sizing: border-box;
+	font-family: inherit;
+}
+
+.portava-events *,
+.portava-events *::before,
+.portava-events *::after,
+.portava-news *,
+.portava-news *::before,
+.portava-news *::after,
+.portava-directory *,
+.portava-directory *::before,
+.portava-directory *::after {
+	box-sizing: inherit;
+}
+
+.portava-events,
+.portava-news,
+.portava-directory {
+	--portava-radius: 12px;
+	--portava-gap: 24px;
+	--portava-columns: 3;
+
+	margin: 0;
+	padding: 0;
+}
+
+/* Grid layout */
+
+.portava-grid {
+	display: grid;
+	gap: var(--portava-gap);
+	grid-template-columns: repeat(var(--portava-columns), minmax(0, 1fr));
+}
+
+/*
+ * The layout collapses on its own below tablet/phone widths; per-instance
+ * column counts only apply on wide screens.
+ */
+@media (max-width: 900px) {
+	.portava-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.portava-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Card */
+
+.portava-card {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	border-radius: var(--portava-radius);
+	font-family: inherit;
+}
+
+.portava-card-media {
+	display: block;
+	line-height: 0;
+}
+
+.portava-card img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: var(--portava-radius);
+	display: block;
+}
+
+.portava-card-body {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px 0 0;
+}
+
+.portava-card-date {
+	margin: 0;
+	font-size: 0.85em;
+	letter-spacing: 0.01em;
+	opacity: 0.75;
+}
+
+.portava-card-title {
+	margin: 0;
+	font-family: inherit;
+	font-size: 1.15em;
+	line-height: 1.3;
+}
+
+/*
+ * Titles read in the text colour, as card titles do in the portal itself:
+ * there, brand colour marks selection and action, never a heading. So the
+ * portal's own accent (--portava-portal-accent) does NOT reach titles — it
+ * marks the selected category tab instead. Only an accent someone chose on
+ * purpose (--portava-accent: a shortcode attribute, a block setting or an
+ * Elementor Style-tab rule) recolours them. For `color`, currentColor is the
+ * inherited value: the card's text colour, which the theme (or Elementor's
+ * text-colour control) decides.
+ */
+.portava-card-title a {
+	color: var(--portava-accent, currentColor);
+	text-decoration: none;
+}
+
+.portava-card-title a:hover,
+.portava-card-title a:focus {
+	color: var(--portava-accent, currentColor);
+	text-decoration: underline;
+}
+
+.portava-card-venue {
+	margin: 0;
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+.portava-card-summary {
+	margin: 4px 0 0;
+	font-size: 0.95em;
+	line-height: 1.5;
+}
+
+/*
+ * News cards are text-first, so wherever the card stacks vertically the image
+ * lands below the body and needs the separation the body normally gets below
+ * an image. Wide list rows keep the card's own gap instead.
+ */
+.portava-grid .portava-card-news .portava-card-media {
+	margin-bottom: 12px;
+}
+
+/*
+ * Directory logo plate. Member logos are arbitrary artwork — any ink, often
+ * transparent — so the white plate is the one ground every file survives, in
+ * dark themes included; that is also why its ink colours are fixed rather
+ * than currentColor. flex: none holds the fixed size in the row-flex list
+ * layout, where the plate sits beside the text.
+ */
+.portava-card-logo {
+	flex: none;
+	width: 56px;
+	height: 56px;
+	border-radius: 12px;
+	background: #fff;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.portava-card-logo img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	padding: 6px;
+	box-sizing: border-box;
+	/* Undo the 16:9 cover treatment .portava-card img applies to photographs. */
+	border-radius: 0;
+}
+
+/* No artwork on file: the business's initial letter holds the plate instead. */
+.portava-card-logo-initial {
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1;
+	color: rgba(0, 0, 0, 0.55);
+}
+
+/* List layout: image beside the text at a fixed width on anything wider than a phone. */
+
+.portava-list {
+	display: grid;
+	gap: var(--portava-gap);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.portava-list .portava-card {
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 20px;
+}
+
+.portava-list .portava-card-media {
+	flex: 0 0 240px;
+	max-width: 40%;
+}
+
+.portava-list .portava-card-body {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 0;
+}
+
+@media (max-width: 600px) {
+	.portava-list .portava-card {
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.portava-list .portava-card-media {
+		flex-basis: auto;
+		max-width: none;
+		width: 100%;
+	}
+
+	.portava-list .portava-card-body {
+		padding: 12px 0 0;
+	}
+
+	.portava-list .portava-card-news .portava-card-media {
+		margin-bottom: 12px;
+	}
+}
+
+/*
+ * Category tabs (tabs="yes"). Quiet by design: the labels inherit the theme's
+ * type and text colour, the row is ruled with a hairline in that colour, and
+ * only the selected tab's underline carries colour — the accent ladder: a
+ * chosen --portava-accent, else the portal's brand colour, else the text.
+ *
+ * The row scrolls sideways when it outgrows its column (a phone, mostly), and
+ * fades at the right edge only while there is more to scroll to. It is padded
+ * by 4px on every side and pulled back by the same amount, so focus rings are
+ * not clipped by the scroll box while the labels stay aligned with the cards;
+ * the rule is drawn as a background for the same reason, inset to match.
+ */
+
+.portava-tabbed {
+	box-sizing: border-box;
+	font-family: inherit;
+}
+
+.portava-tabs {
+	--portava-tab-accent: var(--portava-accent, var(--portava-portal-accent, currentColor));
+	--portava-tab-rule: rgba(127, 127, 127, 0.3);
+
+	display: flex;
+	align-items: flex-end;
+	gap: 28px;
+	margin: -4px -4px 24px;
+	padding: 4px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+	background-image: linear-gradient(var(--portava-tab-rule), var(--portava-tab-rule));
+	background-repeat: no-repeat;
+	background-size: calc(100% - 8px) 1px;
+	background-position: 4px calc(100% - 4px);
+	font-family: inherit;
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	.portava-tabs {
+		--portava-tab-rule: color-mix(in srgb, currentColor 14%, transparent);
+	}
+}
+
+.portava-tabs::-webkit-scrollbar {
+	display: none;
+}
+
+.portava-tabs.is-overflowing {
+	-webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+	mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+
+/*
+ * Two classes deep on purpose: themes style bare `button` and `select`
+ * (backgrounds, pills, uppercase, arrows), and this has to win over them.
+ */
+.portava-tabs .portava-tab {
+	-webkit-appearance: none;
+	appearance: none;
+	flex: none;
+	width: auto;
+	min-width: 0;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 0 0 12px;
+	background: none;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	font-size: 0.95em;
+	line-height: 1.4;
+	letter-spacing: inherit;
+	text-transform: none;
+	text-decoration: none;
+	white-space: nowrap;
+	opacity: 0.68;
+	cursor: pointer;
+}
+
+.portava-tabs .portava-tab:hover {
+	background: none;
+	color: inherit;
+	opacity: 1;
+}
+
+.portava-tabs .portava-tab:focus {
+	background: none;
+	color: inherit;
+	outline: none;
+}
+
+.portava-tabs .portava-tab:focus-visible {
+	opacity: 1;
+	outline: 2px solid var(--portava-tab-accent);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+.portava-tabs .portava-tab.is-active {
+	opacity: 1;
+	font-weight: 600;
+	border-bottom-color: var(--portava-tab-accent);
+}
+
+/* The overflow menu: a native select dressed as one more tab. */
+.portava-tab-more {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+}
+
+.portava-tabs .portava-tab-select {
+	padding-right: 20px;
+	background-image: none;
+	/* Fit the chosen label, so the underline matches the word (where supported). */
+	field-sizing: content;
+}
+
+.portava-tab-select option {
+	color: CanvasText;
+	background: Canvas;
+	font-weight: normal;
+}
+
+.portava-tab-chevron {
+	position: absolute;
+	top: 0.3em;
+	right: 0;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+	opacity: 0.68;
+}
+
+/* The wrapper around each card is layout-neutral; hidden means gone. */
+.portava-item {
+	display: contents;
+}
+
+.portava-item[hidden] {
+	display: none;
+}
+
+/* Announces the selected tab and its count to screen readers only. */
+.portava-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Empty state */
+
+.portava-empty {
+	padding: 24px;
+	border: 1px dashed currentColor;
+	border-radius: var(--portava-radius, 12px);
+	opacity: 0.7;
+	text-align: center;
+}
+
+/* Configuration problems, rendered only for logged-in administrators. */
+
+.portava-admin-note {
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	border-left: 3px solid #d63638;
+	background: rgba(214, 54, 56, 0.08);
+	font-size: 0.85em;
+}

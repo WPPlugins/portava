@@ -1,0 +1,249 @@
+/*
+ * Settings → Portava. Scoped to .portava-settings; wp-admin owns everything
+ * outside it. One brand colour (Portava blue) carries the identity — cards,
+ * type and controls stay native so the screen still feels like WordPress.
+ */
+
+.portava-settings {
+	--portava-brand: #2156d8;
+	--portava-brand-dark: #1a46b3;
+	--portava-brand-tint: rgba(33, 86, 216, 0.08);
+	max-width: 1060px;
+}
+
+/* ── Header band ─────────────────────────────────────────────────────── */
+
+.portava-admin-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-top: 3px solid var(--portava-brand);
+	border-radius: 8px;
+	padding: 18px 24px;
+	margin: 16px 0 0;
+}
+
+.portava-admin-header img {
+	height: 30px;
+	width: auto;
+	display: block;
+}
+
+.portava-admin-version {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--portava-brand);
+	background: var(--portava-brand-tint);
+	border-radius: 999px;
+	padding: 3px 10px;
+}
+
+.portava-admin-header-links {
+	margin-left: auto;
+}
+
+.portava-admin-header-links a {
+	text-decoration: none;
+	font-weight: 500;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+
+.portava-admin-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 20px;
+	align-items: start;
+	margin-top: 20px;
+}
+
+@media (max-width: 1100px) {
+	.portava-admin-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.portava-admin-main > .portava-card + .portava-card,
+.portava-admin-side > .portava-card + .portava-card {
+	margin-top: 20px;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────── */
+
+.portava-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 20px 24px;
+}
+
+.portava-card > h2 {
+	margin: 0 0 4px;
+	font-size: 15px;
+}
+
+.portava-card-lede {
+	margin: 0 0 12px;
+	color: #646970;
+}
+
+/* Native form-table, minus the huge label column it doesn't need here. */
+.portava-card .form-table th {
+	width: 160px;
+	padding: 12px 10px 12px 0;
+}
+
+.portava-card .form-table td {
+	padding: 12px 0;
+}
+
+.portava-card .submit {
+	padding: 8px 0 0;
+	margin: 0;
+}
+
+.portava-card details summary {
+	cursor: pointer;
+	font-weight: 600;
+	margin: 10px 0 4px;
+	color: #50575e;
+}
+
+/* ── Status hero ─────────────────────────────────────────────────────── */
+
+.portava-status {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 14px;
+	font-weight: 600;
+	margin: 0 0 10px;
+}
+
+.portava-status-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 999px;
+	background: #00a32a;
+	box-shadow: 0 0 0 4px rgba(0, 163, 42, 0.14);
+}
+
+.portava-status-dot--off {
+	background: #dba617;
+	box-shadow: 0 0 0 4px rgba(219, 166, 23, 0.16);
+}
+
+.portava-modules {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 4px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.portava-module-pill {
+	font-size: 12px;
+	font-weight: 500;
+	border-radius: 999px;
+	padding: 4px 12px;
+	background: var(--portava-brand-tint);
+	color: var(--portava-brand-dark);
+}
+
+.portava-module-pill--off {
+	background: #f0f0f1;
+	color: #8c8f94;
+}
+
+.portava-steps {
+	margin: 8px 0 0 18px;
+}
+
+.portava-steps li {
+	margin-bottom: 6px;
+}
+
+/* ── Tools row ───────────────────────────────────────────────────────── */
+
+.portava-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+}
+
+.portava-tool form {
+	margin: 0 0 6px;
+}
+
+.portava-tool .description {
+	margin: 0;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────────── */
+
+.portava-promo {
+	border-top: 3px solid var(--portava-brand);
+}
+
+.portava-promo img {
+	height: 34px;
+	width: auto;
+	display: block;
+	margin-bottom: 10px;
+}
+
+.portava-promo p {
+	margin: 0 0 14px;
+	color: #50575e;
+}
+
+.portava-promo .button-primary {
+	background: var(--portava-brand);
+	border-color: var(--portava-brand);
+}
+
+.portava-promo .button-primary:hover,
+.portava-promo .button-primary:focus {
+	background: var(--portava-brand-dark);
+	border-color: var(--portava-brand-dark);
+}
+
+.portava-shortcodes {
+	margin: 8px 0 0;
+}
+
+.portava-shortcodes li {
+	margin-bottom: 8px;
+}
+
+.portava-shortcodes code {
+	font-size: 12px;
+}
+
+.portava-reference {
+	margin-top: 12px;
+}
+
+.portava-reference summary {
+	cursor: pointer;
+	font-weight: 600;
+	padding: 4px 0;
+}
+
+.portava-reference summary code {
+	font-weight: 400;
+	font-size: 12px;
+	margin-left: 6px;
+}
+
+.portava-reference table {
+	margin-top: 8px;
+}
+
+.portava-reference td:first-child code {
+	white-space: nowrap;
+	font-size: 12px;
+}
